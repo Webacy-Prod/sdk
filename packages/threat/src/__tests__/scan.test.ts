@@ -269,6 +269,30 @@ describe('ScanResource', () => {
       expect(mockHttpClient.post).toHaveBeenCalledTimes(1);
     });
 
+    it('gives the 4096-byte cap to first byte 0x81 only, whatever the second byte', async () => {
+      // 2000 bytes: over the legacy/v0 cap, under the v1 one. 0x80 (v0) and 0x82 are the
+      // neighbours of the version byte; the second byte walks every base64 '[Q-Za-f]' edge.
+      const rejected: string[] = [];
+      for (const first of [0x80, 0x81, 0x82]) {
+        for (let second = 0; second < 256; second++) {
+          const bytes = Buffer.alloc(2000);
+          bytes[0] = first;
+          bytes[1] = second;
+          const raw = bytes.toString('base64');
+          const over = await scan
+            .scanTransaction(signer, { ...solRequest, tx: { from: signer, raw } })
+            .then(
+              () => false,
+              (e: Error) => e.message.includes('is over 1232 bytes')
+            );
+          if (over) rejected.push(`${first.toString(16)}:${second}`);
+        }
+      }
+      expect(rejected).toHaveLength(512);
+      expect(rejected.some((k) => k.startsWith('81:'))).toBe(false);
+      expect(mockHttpClient.post).toHaveBeenCalledTimes(256);
+    });
+
     it('rejects the EVM-only block / operation knobs before any request', async () => {
       for (const extra of [{ block: 1 }, { operation: 1 }]) {
         await expect(
