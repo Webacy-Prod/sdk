@@ -1,5 +1,11 @@
 # @webacy-xyz/sdk-threat
 
+## 3.4.1
+
+### Patch Changes
+
+- [#73](https://github.com/Webacy-Prod/sdk/pull/73) [`7e4ad57`](https://github.com/Webacy-Prod/sdk/commit/7e4ad57721fe8f51635f4e7fcadc963dfa26a215) Thanks [@Ignusmart](https://github.com/Ignusmart)! - Scan: accept Solana version 1 transactions up to 4096 bytes (WEB-7088). The `chain: 'sol'` pre-request size check now matches the API: a version 1 transaction (first byte `0x81`) may be up to 4096 bytes; legacy and v0 stay capped at 1232.
+
 ## 3.4.0
 
 ### Minor Changes

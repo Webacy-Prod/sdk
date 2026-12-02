@@ -1,5 +1,12 @@
 # @webacy-xyz/sdk
 
+## 2.4.1
+
+### Patch Changes
+
+- Updated dependencies [[`7e4ad57`](https://github.com/Webacy-Prod/sdk/commit/7e4ad57721fe8f51635f4e7fcadc963dfa26a215)]:
+  - @webacy-xyz/sdk-threat@3.4.1
+
 ## 2.4.0
 
 ### Minor Changes
